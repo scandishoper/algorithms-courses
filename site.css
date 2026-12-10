@@ -106,7 +106,7 @@ details[open]>summary .toggle::after{content:'−'}
 .statement p,.statement ul,.statement ol{margin:10px 0}
 .statement pre{overflow-x:auto;background:var(--paper);padding:15px 20px;line-height:1.55}
 .table-scroll{overflow:auto}.statement table{border-collapse:collapse;text-align:left;min-width:440px}
-.statement td,.statement th{padding:8px 12px;border-bottom:1px solid #c7bfb3}
+.statement td,.statement th{padding:8px 12px}
 @keyframes enter-sheet{from{transform:translateY(10px);opacity:.7}to{transform:none;opacity:1}}
 @keyframes enter-item{from{transform:translateY(13px);opacity:.65}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:no-preference){.cover-page,.exercise-page{animation:enter-sheet .55s ease both}.exercise-page{animation-delay:80ms}.arrive:not(.sticky){animation:enter-item .45s ease both}}
@@ -124,7 +124,7 @@ details[open]>summary .toggle::after{content:'−'}
   padding:clamp(24px,3.5vw,52px) 0 0;
   background:transparent;
   color:var(--paper);
-  border-top:1px solid #ffffff55;
+  
   clip-path:none;
 }
 .cover-page h1 {
@@ -145,11 +145,11 @@ details[open]>summary .toggle::after{content:'−'}
 
 .first.section {padding-block:clamp(32px,4vw,58px)}
 .first + .first {padding-top:0}
-.first + .first > .frame {border-top:1px solid #c8bdb9;padding-top:clamp(28px,3vw,44px)}
+.first + .first > .frame {padding-top:clamp(28px,3vw,44px)}
 .first .section-head {gap:clamp(20px,4vw,60px);align-items:center;margin-bottom:24px}
 .first .section-head h2 {font-size:clamp(32px,3.6vw,54px);line-height:1.2;text-wrap:balance}
 .lecture-number {display:block;margin-bottom:8px;color:var(--dim);font:650 14px/1.4 var(--sans);letter-spacing:.1em}
-.first .plate {border:1px solid #d8d3ce;background:#faf9f7}
+.first .plate {background:#faf9f7}
 .first .plate span {padding:10px 14px;color:var(--wine)}
 .first .lesson-actions {margin-top:22px}
 @media(max-width:660px){

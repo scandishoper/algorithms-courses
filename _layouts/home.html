@@ -21,7 +21,7 @@
 {% for lesson in ordered %}
 {% if lesson.slides %}
 <section class="section first" id="{{ lesson.anchor | default: lesson.slug }}"><div class="frame">
-<div class="section-head"><h2>第 {{ lesson.order }} 讲 · {{ lesson.title | escape }}</h2><div>{{ lesson.description | default: lesson.content | markdownify }}</div></div>
+<div class="section-head"><h2><span class="lecture-number">第 {{ lesson.order }} 讲</span>{{ lesson.title | escape }}</h2><div>{{ lesson.description | default: lesson.content | markdownify }}</div></div>
 {% if lesson.order == 1 %}<div class="plates">
 <a class="plate" href="{{ lesson.slides | escape }}?slide=9"><img src="media/slide-9.jpg" loading="lazy" width="960" height="540" alt="数组和 vector 的课件预览"><span>数组与 vector <i aria-hidden="true">↗</i></span></a>
 <a class="plate" href="{{ lesson.slides | escape }}?slide=15"><img src="media/slide-15.jpg" loading="lazy" width="960" height="540" alt="标题统计课堂题的课件预览"><span>字符串与空格 <i aria-hidden="true">↗</i></span></a>

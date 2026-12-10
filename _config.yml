@@ -1,0 +1,6 @@
+collections: [lessons, faq, problems]
+groups:
+  lesson: 课堂例题
+  practice: 课后起步
+  extend: 拓展练习
+exclude: [README.md]

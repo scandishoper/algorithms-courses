@@ -1,28 +1,3 @@
-const stageButton = document.querySelector('#next-stage');
-if (stageButton) {
-  const stages = [
-    { name: '输入序列', values: [3, 8, 1, 6, 0], note: '读到 0 就停。倒过来，该先输出谁？', button: '走一步' },
-    { name: '存入 vector', values: [3, 8, 1, 6], note: '遇到 0，停止读入。容器里留下四个数。', button: '逆序输出' },
-    { name: '逆序输出', values: [6, 1, 8, 3], note: '从最后一格往前读，第一个输出的是 6。', button: '再试一次' }
-  ];
-  let step = 0;
-  stageButton.hidden = false;
-  stageButton.addEventListener('click', () => {
-    step = (step + 1) % stages.length;
-    const stage = stages[step];
-    document.querySelector('#stage-label').textContent = stage.name;
-    document.querySelector('#stage-note').textContent = stage.note;
-    const entries = stage.values.map(value => {
-      const cell = document.createElement('span');
-      cell.textContent = String(value);
-      if (!value) cell.className = 'stop';
-      return cell;
-    });
-    document.querySelector('#seq').replaceChildren(...entries);
-    stageButton.firstChild.textContent = stage.button + ' ';
-    document.querySelector('#fish-art').classList.toggle('reverse',step === 2);
-  });
-}
 const filters = document.querySelector('.filters');
 if (filters) {
   const problems = [...document.querySelectorAll('.problem')];

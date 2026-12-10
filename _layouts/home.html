@@ -8,38 +8,34 @@
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到课程内容</a>
-<header class="mast"><div class="frame mast-inner"><a class="brand" href="#top"><b><span lang="en" class="school">WUST</span> 百度飞桨&amp;ACM&amp;IOS</b><span>俱乐部</span></a><nav aria-label="主导航"><a href="#second">第二讲</a><a href="#syllabus">课程安排</a><a href="#attend">听课须知</a><a class="nav-oj" href="https://oj.wust-acm.top/">进入 OJ <span aria-hidden="true">↗</span></a></nav></div></header>
+<header class="mast"><div class="frame mast-inner"><a class="brand" href="#top"><b><span lang="en" class="school">WUST</span> 百度飞桨&amp;ACM&amp;IOS</b><span>俱乐部</span></a><nav aria-label="主导航"><a href="#first">第一讲</a><a href="#syllabus">课程安排</a><a href="#attend">听课须知</a><a class="nav-oj" href="https://oj.wust-acm.top/">进入 OJ <span aria-hidden="true">↗</span></a></nav></div></header>
 <main id="main">
-<section class="cover" aria-labelledby="course-title"><div class="frame spread">
+<section class="cover" aria-labelledby="course-title"><div class="frame">
 <div class="cover-page">
 <h1 id="course-title">{{ page.title }}</h1>
 <div class="cover-copy">{{ content }}
-<a class="button" href="materials/lesson-02.html">打开第二讲课件 <span aria-hidden="true">↗</span></a></div>
+<a class="button" href="#syllabus">查看课程安排 <span aria-hidden="true">↗</span></a></div>
 </div>
-<div class="exercise-page" data-ui aria-labelledby="fish-title">
-<div class="figure-caption"><span>第一讲 · 随堂例题</span><span lang="en">vector</span></div>
-<h2 id="fish-title">小鱼的数字游戏</h2>
-<div class="fish-window"><img id="fish-art" src="media/fish.webp" width="1116" height="496" alt="一尾由细线和鱼鳞纹理绘成的小鱼"></div>
-<div class="demo" id="demo">
-<div class="demo-caption"><strong id="stage-label">输入序列</strong><span id="stage-count">样例 1</span></div>
-<div id="seq" class="sequence"><span>3</span><span>8</span><span>1</span><span>6</span><span class="stop">0</span></div>
-<div class="demo-action"><p id="stage-note" aria-live="polite">读到 0 就停。倒过来，该先输出谁？</p><button id="next-stage" type="button" hidden>走一步 <span aria-hidden="true">→</span></button></div>
-<noscript><p>逆序输出为 6 1 8 3，结束标记 0 不参与输出。</p></noscript>
-</div></div>
 </div></section>
-<section id="second" class="section first" aria-labelledby="second-title"><div class="frame"><div class="section-head">{% capture lesson %}{% include second.md %}{% endcapture %}<div id="second-title">{{ lesson | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}</div></div><div class="lesson-actions"><a class="button" href="materials/lesson-02.html">在线阅读第二讲 ↗</a><a class="textlink" href="materials/lesson-02.pptx" download="算法入门第二课.pptx">下载第二讲（PPTX）↓</a></div></div></section>
-<section class="section first" id="first" aria-labelledby="first-title"><div class="frame">
-<div class="section-head"><div>{% capture lesson %}{% include first.md %}{% endcapture %}<div id="first-title">{{ lesson | markdownify | replace: "<h1", "<h2" | replace: "</h1>", "</h2>" }}</div></div></div>
-<div class="plates">
-<a class="plate" href="materials/lesson-01.html?slide=9"><img src="media/slide-9.jpg" loading="lazy" width="960" height="540" alt="数组和 vector 的课件预览"><span>数组与 vector <i aria-hidden="true">↗</i></span></a>
-<a class="plate" href="materials/lesson-01.html?slide=15"><img src="media/slide-15.jpg" loading="lazy" width="960" height="540" alt="标题统计课堂题的课件预览"><span>字符串与空格 <i aria-hidden="true">↗</i></span></a>
-<a class="plate" href="materials/lesson-01.html?slide=20"><img src="media/slide-20.jpg" loading="lazy" width="960" height="540" alt="常见时间复杂度的课件预览"><span>估算时间复杂度 <i aria-hidden="true">↗</i></span></a>
-</div>
-<div class="lesson-actions"><a class="textlink" href="materials/lesson-01.html">在线阅读第一讲 ↗</a><a class="button" href="practice.html">查看第一讲题单 <span aria-hidden="true">→</span></a><a class="textlink" href="materials/lesson-01.pptx" download="算法入门第一课.pptx">下载课件（PPTX）<span aria-hidden="true">↓</span></a></div>
+{% assign ordered = site.lessons | sort: "order" %}
+{% for lesson in ordered %}
+{% if lesson.slides %}
+<section class="section first" id="{{ lesson.anchor | default: lesson.slug }}"><div class="frame">
+<div class="section-head"><h2>第 {{ lesson.order }} 讲 · {{ lesson.title | escape }}</h2><div>{{ lesson.description | default: lesson.content | markdownify }}</div></div>
+{% if lesson.order == 1 %}<div class="plates">
+<a class="plate" href="{{ lesson.slides | escape }}?slide=9"><img src="media/slide-9.jpg" loading="lazy" width="960" height="540" alt="数组和 vector 的课件预览"><span>数组与 vector <i aria-hidden="true">↗</i></span></a>
+<a class="plate" href="{{ lesson.slides | escape }}?slide=15"><img src="media/slide-15.jpg" loading="lazy" width="960" height="540" alt="标题统计课堂题的课件预览"><span>字符串与空格 <i aria-hidden="true">↗</i></span></a>
+<a class="plate" href="{{ lesson.slides | escape }}?slide=20"><img src="media/slide-20.jpg" loading="lazy" width="960" height="540" alt="常见时间复杂度的课件预览"><span>估算时间复杂度 <i aria-hidden="true">↗</i></span></a>
+</div>{% endif %}
+<div class="lesson-actions"><a class="button" href="{{ lesson.slides | escape }}">在线阅读课件 ↗</a>
+{% if lesson.download %}<a class="textlink" href="{{ lesson.download | escape }}" download>下载 PowerPoint ↓</a>{% endif %}
+{% if lesson.practice %}<a class="textlink" href="{{ lesson.practice | escape }}">查看本讲练习 →</a>{% endif %}</div>
 </div></section>
+{% endif %}
+{% endfor %}
 <section class="section syllabus" id="syllabus" aria-labelledby="syllabus-title"><div class="frame two-col">
 <div class="sticky"><h2 id="syllabus-title">七讲安排</h2><p>从会写循环，到能在一张图里找路。具体上课时间、地点会提前在群里通知。</p></div>
-<ol class="curriculum">{% for lesson in site.lessons %}<li><div><h3>{{ lesson.title | escape }}</h3>{{ lesson.content | markdownify }}</div>{% if lesson.link %}<a href="{{ lesson.link }}">课件 ↗</a>{% endif %}</li>{% endfor %}</ol></div></section>
+<ol class="curriculum">{% for lesson in ordered %}<li><div><h3>{{ lesson.title | escape }}</h3>{{ lesson.content | markdownify }}</div><div class="resource-links">{% if lesson.slides %}<a href="{{ lesson.slides | escape }}">课件 ↗</a>{% endif %}{% if lesson.oj %}<a href="{{ lesson.oj | escape }}">OJ 题单 ↗</a>{% endif %}{% if lesson.replay %}<a href="{{ lesson.replay | escape }}">B 站回放 ↗</a>{% endif %}</div></li>{% endfor %}</ol></div></section>
 <section class="section attend" id="attend" aria-labelledby="attend-title"><div class="frame two-col">
 <div class="sticky"><h2 id="attend-title">听课须知</h2><p>课程全程公益。带上你正在学的 C 语言知识，就可以来。</p></div>
 <div class="faq">

@@ -29,6 +29,7 @@
 </div>{% endif %}
 <div class="lesson-actions"><a class="button" href="{{ lesson.slides | escape }}">在线阅读课件 ↗</a>
 {% if lesson.download %}<a class="textlink" href="{{ lesson.download | escape }}" download>下载 PowerPoint ↓</a>{% endif %}
+{% if lesson.offline %}<a class="textlink" href="{{ lesson.slides | escape }}" download title="与 PPT 放在同一文件夹，保留原文件名即可打开互动演示">下载互动 HTML ↓</a>{% endif %}
 {% if lesson.practice %}<a class="textlink" href="{{ lesson.practice | escape }}">查看本讲练习 →</a>{% endif %}</div>
 </div></section>
 {% endif %}
